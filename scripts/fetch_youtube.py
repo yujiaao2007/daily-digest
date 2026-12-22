@@ -7,7 +7,7 @@ from __future__ import annotations
 import datetime as dt, json, re, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 
 SEARCH_QUERIES = [
