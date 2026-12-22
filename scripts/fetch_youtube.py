@@ -119,14 +119,8 @@ def main():
         by_day.setdefault(x["date"], []).append(x)
     for d, items in by_day.items():
         out = ROOT / f"{d}.json"
-        old = []
-        if out.exists():
-            try: old = json.loads(out.read_text(encoding="utf-8")).get("videos", [])
-            except Exception: old = []
-        merged = {x["url"]: x for x in old}
-        for x in items: merged[x["url"]] = x
-        out.write_text(json.dumps({"date": d, "videos": list(merged.values())}, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"[OK] {d}: {len(merged)} videos -> {out}")
+        out.write_text(json.dumps({"date": d, "videos": items}, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"[OK] {d}: {len(items)} videos -> {out}")
     if not by_day:
         print("[OK] no videos", file=sys.stderr)
 
