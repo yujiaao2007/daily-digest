@@ -164,7 +164,6 @@ def fetch_youtube(day: str) -> list[dict]:
     seen = set()
     for name, cid in YT_CHANNELS.items():
         entries = []
-        print(f"[DBG] yt start {name}", file=sys.stderr)
         # 1) RSS
         try:
             xml = get(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}").decode("utf-8", "ignore")
@@ -175,7 +174,6 @@ def fetch_youtube(day: str) -> list[dict]:
                 entries.append((pub.group(1) if pub else "", vid.group(1) if vid else "", title.group(1) if title else ""))
         except Exception as e:  # noqa: BLE001
             print(f"[WARN] youtube rss {name}: {e}", file=sys.stderr)
-        print(f"[DBG] yt rss {name} entries={len(entries)}", file=sys.stderr)
         # 2) channel videos page (fallback & supplement)
         try:
             html = get(f"https://www.youtube.com/channel/{cid}/videos?hl=en").decode("utf-8", "ignore")
@@ -185,12 +183,12 @@ def fetch_youtube(day: str) -> list[dict]:
                     entries.append((day, vid, title))
         except Exception as e:  # noqa: BLE001
             print(f"[WARN] youtube page {name}: {e}", file=sys.stderr)
-        print(f"[DBG] yt after page {name} entries={len(entries)}", file=sys.stderr)
         for pub, vid, title in entries:
             if not vid or vid in seen:
                 continue
             if not (pub.startswith(day) or pub == day):
                 continue
+            print(f"[DBG] yt keep {name} {pub} {vid}", file=sys.stderr)
             seen.add(vid)
             out.append({
                 "platform": "YouTube",
