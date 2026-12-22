@@ -39,7 +39,6 @@ def watch_meta(vid: str) -> dict:
     out = {"title": "", "channel": "", "published": "", "desc": ""}
     try:
         h = get(f"https://www.youtube.com/watch?v={vid}")
-        m = re.search(r"<meta name="property" content="([^"]+)"", h)
         t = re.search(r'"title":\s*"([^"]+)"', h)
         a = re.search(r'"ownerChannelName":\s*"([^"]+)"', h)
         p = re.search(r'"publishDate":\s*"([^"]+)"', h)
