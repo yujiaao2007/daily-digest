@@ -81,7 +81,14 @@ def fetch_reddit(day: str) -> list[dict]:
             except Exception as e:  # noqa: BLE001
                 print(f"[WARN] reddit {sub} ({_ua[:35]}): {e}", file=sys.stderr)
         if not j:
-            continue
+            # 最后兜底：r.jina.ai 代理读取
+            try:
+                req = urllib.request.Request("https://r.jina.ai/https://www.reddit.com/r/" + sub + "/top.json?t=day&limit=8", headers={"User-Agent": UA})
+                with urllib.request.urlopen(req, timeout=45) as r:
+                    j = json.loads(r.read().decode("utf-8"))
+            except Exception as e:  # noqa: BLE001
+                print(f"[WARN] reddit {sub} via jina: {e}", file=sys.stderr)
+                continue
         for c in j.get("data", {}).get("children", []):
             d = c.get("data", {})
             if d.get("stickied") or d.get("over_18"):
