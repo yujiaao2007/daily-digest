@@ -1,41 +1,28 @@
-name: daily-digest
+name: daily-youtube
 
 on:
   schedule:
-    - cron: "0 0 * * *"   # 每天 UTC 0 点 = 北京时间早上 8 点
-  workflow_dispatch:        # 也支持手动点 Run workflow
+    - cron: "0 0 * * *"
+  workflow_dispatch:
 
 jobs:
-  digest:
+  fetch:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pages: write
-      id-token: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Fetch posts
-        run: python scripts/fetch_digest.py
-      - name: Optional translate (needs LLM_API_KEY secret)
-        continue-on-error: true
-        env:
-          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-        run: python scripts/translate.py $(date -u +%F)
-      - name: Render site
+      - name: Fetch YouTube courses
+        run: python scripts/fetch_youtube.py
+      - name: Render index
         run: python scripts/render_site.py
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: site
-          path: .
-      - name: Commit & push
+      - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "update digest $(date -u +%F)" || echo "no changes"
+          git commit -m "update youtube courses $(date -u +%F)" || echo no-changes
           git push
-
