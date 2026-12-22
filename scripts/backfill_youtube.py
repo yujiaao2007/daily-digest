@@ -9,7 +9,7 @@ def post_json(url, payload, headers):
 
 def parse_playlist_videos(html_text):
     out=[]; seen=set()
-    for m in re.finditer(r'"videoId":"([A-Za-z0-9_-]{11})"', html_text):
+    for m in re.finditer(r'"videoId":\s*"([A-Za-z0-9_-]{11})"', html_text):
         vid=m.group(1)
         if vid in seen: continue
         chunk=html_text[m.end():m.end()+8000]
