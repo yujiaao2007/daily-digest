@@ -2,6 +2,13 @@
   "date": "2026-12-21",
   "videos": [
     {
+      "course": "MathGym Official",
+      "title": "Why You Can’t Just Plug In the Upper Limit | Calculus 1",
+      "url": "https://www.youtube.com/watch?v=Dhd3iE4y4aI",
+      "published": "2026-12-21T14:14:20-08:00",
+      "date": "2026-12-21"
+    },
+    {
       "course": "MIT OpenCourseWare",
       "title": "Lecture 3: Hash Functions",
       "url": "https://www.youtube.com/watch?v=oaBAOJ3BLcw",
