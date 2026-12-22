@@ -44,7 +44,9 @@ def backfill_channel(cid, start_date, end_date):
         payload={"context":{"client":{"clientName":"WEB","clientVersion":cv,"hl":"en","gl":"US"}},"continuation":token.group(1)}
         resp=post_json(f"https://www.youtube.com/youtubei/v1/browse?key={api_key}",payload,{"User-Agent":UA,"Content-Type":"application/json","Accept-Language":"en-US,en;q=0.9"})
         page_vids=parse_playlist_videos(resp)
-        print("[BACKFILL] resp bytes", len(resp), "page vids", len(page_vids), file=sys.stderr)
+        print("[BACKFILL] resp bytes", len(resp), "page vids", len(page_vids), "videoId count", resp.count('"videoId"'), file=sys.stderr)
+        if not page_vids:
+            i=resp.find('videoId'); print("[BACKFILL] resp snippet", resp[max(0,i-200):i+300].replace(chr(10),' ')[:500], file=sys.stderr)
         if not page_vids: break
         videos += page_vids
         token=re.search(r'"continuationCommand":\{"token":"([^"]+)"',resp)
