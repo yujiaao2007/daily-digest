@@ -1,12 +1,12 @@
 {
   "date": "2026-12-22",
-  "generated": "2026-12-22T09:12:49.088506+00:00",
+  "generated": "2026-12-22T09:20:49.323030+00:00",
   "posts": [
     {
       "platform": "Hacker News",
       "title": "\"I can't give you that tokenizer\"",
-      "score": 1951,
-      "comments": 567,
+      "score": 1966,
+      "comments": 568,
       "url": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
       "hn_url": "https://news.ycombinator.com/item?id=50999227",
       "text": "",
@@ -17,7 +17,7 @@
       "platform": "Hacker News",
       "title": "Opus 5.6 and Sonnet 5.6",
       "score": 1167,
-      "comments": 1269,
+      "comments": 1270,
       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "hn_url": "https://news.ycombinator.com/item?id=50995718",
       "text": "",
@@ -38,7 +38,7 @@
     {
       "platform": "Hacker News",
       "title": "Upload your agent logs to accelerate open-source LLM research",
-      "score": 713,
+      "score": 715,
       "comments": 247,
       "url": "https://commontraces.org/",
       "hn_url": "https://news.ycombinator.com/item?id=50996047",
@@ -49,8 +49,8 @@
     {
       "platform": "Hacker News",
       "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
-      "score": 613,
-      "comments": 250,
+      "score": 617,
+      "comments": 254,
       "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
       "hn_url": "https://news.ycombinator.com/item?id=51000839",
       "text": "",
@@ -60,8 +60,8 @@
     {
       "platform": "Hacker News",
       "title": "Kimi K3.2 Flash",
-      "score": 551,
-      "comments": 111,
+      "score": 553,
+      "comments": 112,
       "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
       "hn_url": "https://news.ycombinator.com/item?id=51000756",
       "text": "",
@@ -71,13 +71,24 @@
     {
       "platform": "Hacker News",
       "title": "Opus 5.6 blocks any research in number theory and algebraic geometry",
-      "score": 514,
-      "comments": 96,
+      "score": 518,
+      "comments": 97,
       "url": "https://twitter.com/littmath/status/2135122318204526837",
       "hn_url": "https://news.ycombinator.com/item?id=50999499",
       "text": "",
       "image": "",
       "created": "2026-12-21T23:59:00Z"
+    },
+    {
+      "platform": "Hacker News",
+      "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
+      "score": 480,
+      "comments": 135,
+      "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+      "hn_url": "https://news.ycombinator.com/item?id=51002442",
+      "text": "",
+      "image": "",
+      "created": "2026-12-22T06:05:14Z"
     },
     {
       "platform": "Hacker News",
@@ -92,19 +103,8 @@
     },
     {
       "platform": "Hacker News",
-      "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
-      "score": 469,
-      "comments": 133,
-      "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
-      "hn_url": "https://news.ycombinator.com/item?id=51002442",
-      "text": "",
-      "image": "",
-      "created": "2026-12-22T06:05:14Z"
-    },
-    {
-      "platform": "Hacker News",
       "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
-      "score": 415,
+      "score": 419,
       "comments": 69,
       "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
       "hn_url": "https://news.ycombinator.com/item?id=50999634",
@@ -115,8 +115,8 @@
     {
       "platform": "Hacker News",
       "title": "Anthropic and Opus 5.6 safeguards block researching your own family tree",
-      "score": 376,
-      "comments": 61,
+      "score": 378,
+      "comments": 62,
       "url": "https://news.ycombinator.com/item?id=51000903",
       "hn_url": "https://news.ycombinator.com/item?id=51000903",
       "text": "",
@@ -137,13 +137,24 @@
     {
       "platform": "Hacker News",
       "title": "Git 2.98",
-      "score": 214,
+      "score": 216,
       "comments": 69,
       "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
       "hn_url": "https://news.ycombinator.com/item?id=50994523",
       "text": "",
       "image": "",
       "created": "2026-12-21T18:24:44Z"
+    },
+    {
+      "platform": "Hacker News",
+      "title": "Ask HN: Where did you move to from Claude Code",
+      "score": 212,
+      "comments": 111,
+      "url": "https://news.ycombinator.com/item?id=51002896",
+      "hn_url": "https://news.ycombinator.com/item?id=51002896",
+      "text": "",
+      "image": "",
+      "created": "2026-12-22T07:21:28Z"
     },
     {
       "platform": "Hacker News",
@@ -157,15 +168,14 @@
       "created": "2026-12-21T23:42:42Z"
     },
     {
-      "platform": "Hacker News",
-      "title": "Ask HN: Where did you move to from Claude Code",
-      "score": 199,
-      "comments": 102,
-      "url": "https://news.ycombinator.com/item?id=51002896",
-      "hn_url": "https://news.ycombinator.com/item?id=51002896",
+      "platform": "Lobsters",
+      "title": "The Small Website Discoverability Crisis",
+      "score": 4,
+      "comments": 0,
+      "url": "https://www.marginalia.nu/log/19-website-discoverability-crisis",
       "text": "",
       "image": "",
-      "created": "2026-12-22T07:21:28Z"
+      "created": "2026-12-22 02:52:51"
     },
     {
       "platform": "Lobsters",
