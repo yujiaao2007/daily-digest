@@ -159,28 +159,45 @@ def fetch_lobsters(day: str) -> list[dict]:
 
 
 def fetch_youtube(day: str) -> list[dict]:
+    """用 YouTube RSS + 频道页抓取当天视频。频道主页抓不到时回退 RSS。"""
     out = []
+    seen = set()
     for name, cid in YT_CHANNELS.items():
+        entries = []
+        # 1) RSS
         try:
             xml = get(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}").decode("utf-8", "ignore")
+            for e in re.findall(r"<entry>(.*?)</entry>", xml, re.S):
+                pub = re.search(r"<published>(.*?)</published>", e)
+                vid = re.search(r"<yt:videoId>(.*?)</yt:videoId>", e)
+                title = re.search(r"<title>(.*?)</title>", e)
+                entries.append((pub.group(1) if pub else "", vid.group(1) if vid else "", title.group(1) if title else ""))
         except Exception as e:  # noqa: BLE001
-            print(f"[WARN] youtube {name}: {e}", file=sys.stderr)
-            continue
-        for e in re.findall(r"<entry>(.*?)</entry>", xml, re.S):
-            pub = re.search(r"<published>(.*?)</published>", e)
-            if not pub or not pub.group(1).startswith(day):
+            print(f"[WARN] youtube rss {name}: {e}", file=sys.stderr)
+        # 2) channel videos page (fallback & supplement)
+        try:
+            html = get(f"https://www.youtube.com/channel/{cid}/videos?hl=en").decode("utf-8", "ignore")
+            for m in re.finditer(r'"videoRenderer":\{"videoId":"([A-Za-z0-9_-]{11})".*?"publishedTimeText":\{"simpleText":"([^"]+)"\}.*?"title":\{"runs":\[\{"text":"([^"]+)"', html):
+                vid, ago, title = m.group(1), m.group(2), m.group(3)
+                if 'hour' in ago or 'minute' in ago or 'day' in ago:
+                    entries.append((day, vid, title))
+        except Exception as e:  # noqa: BLE001
+            print(f"[WARN] youtube page {name}: {e}", file=sys.stderr)
+        for pub, vid, title in entries:
+            if not vid or vid in seen:
                 continue
-            vid = re.search(r"<yt:videoId>(.*?)</yt:videoId>", e)
-            title = re.search(r"<title>(.*?)</title>", e)
+            if not (pub.startswith(day) or pub == day):
+                continue
+            seen.add(vid)
             out.append({
                 "platform": "YouTube",
-                "title": f'{name}：{title.group(1) if title else ""}',
+                "title": f"{name}：{title}",
                 "score": 0,
                 "comments": 0,
-                "url": f"https://www.youtube.com/watch?v={vid.group(1)}" if vid else "",
+                "url": f"https://www.youtube.com/watch?v={vid}",
                 "text": "",
                 "image": "",
-                "created": pub.group(1),
+                "created": pub,
             })
     return out
 
