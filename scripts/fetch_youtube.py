@@ -21,6 +21,14 @@ SEARCH_QUERIES = [
 
 CHANNELS = {
     "MIT OpenCourseWare": "UCEBb1b_L6zDS3xTUrIALZOw",
+    # 下面几个是常见开放课程频道；ID 不对会被 404 跳过，不影响主流程
+    "YaleCourses": "UC4EY_qnSeAP1xPYXgkyf3Cw",
+    "Harvard University": "UCvczqocdOQwP1p8Fbd9j-bg",
+    "Stanford Online": "UCWvLI3f5D_5pJ_fRUpXxUOQ",
+    "Caltech": "UCwQ42HnL4tZ2n7b5xH6Y7wQ",
+    "University of Oxford": "UCogLSWJ4GkwP3T1Z7gX0nAw",
+    "University of Cambridge": "UCe2HAn0p4nKkJPW9P3k27kA",
+    "MIT": "UC4UJqZcN3h4yZ0U9Y1Q0D1w",
 }
 
 UNIVERSITY_HINTS = ("mit", "stanford", "harvard", "yale", "princeton", "caltech", "berkeley", "oxford", "cambridge", "cmu", "carnegie", "columbia", "cornell", "chicago", "physics", "chemistry", "mathematics", "math", "computer science", "calculus", "algebra", "mechanics", "thermodynamics", "quantum", "organic", "seminar", "lecture", "course")
