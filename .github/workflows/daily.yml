@@ -25,6 +25,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Fetch YouTube courses
+        if: ${{ github.event.inputs.fix_youtube_input == '' }}
         run: |
           if [ -n "${{ github.event.inputs.day_range }}" ]; then
             python scripts/fetch_youtube.py "${{ github.event.inputs.day_range }}"
