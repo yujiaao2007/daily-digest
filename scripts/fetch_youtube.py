@@ -152,7 +152,10 @@ def main():
             except Exception:
                 continue
         else:
-            if abs((dt.date.fromisoformat(vid_day) - dt.date.fromisoformat(day)).days) > 1:
+            # 默认窗口：day 与 day 的前一天（例如 12-23 运行 -> 抓 12-22 和 12-23）
+            base = dt.date.fromisoformat(day)
+            vd = dt.date.fromisoformat(vid_day)
+            if not (base - dt.timedelta(days=1) <= vd <= base):
                 continue
         title = v["title"].replace("\\", "").strip()
         videos.append({"course": v["channel"] or "YouTube", "title": title, "url": f"https://www.youtube.com/watch?v={v['video_id']}", "published": pub, "date": vid_day})
