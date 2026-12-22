@@ -47,12 +47,23 @@ def is_course_title(title: str) -> bool:
 
 def parse_search(html: str, day: str, seen: set[str]) -> list[dict]:
     out = []
-    print(f"[DBG] search html len={len(html)}", file=sys.stderr)
-    for m in re.finditer(r'"videoRenderer":\s*\{\s*"videoId":"([A-Za-z0-9_-]{11})".*?"title":\s*\{\s*"runs":\s*\[\s*\{\s*"text":"([^"]+)".*?"publishedTimeText":\s*\{\s*"simpleText":"([^"]+)"', html):
-        vid, title, ago = m.group(1), m.group(2), m.group(3)
-        if vid in seen: continue
+    # YouTube search JSON: find videoRenderer chunks (brace-depth scan is robust)
+    idx = 0
+    while True:
+        idx = html.find('"videoId":"', idx)
+        if idx < 0: break
+        vid = html[idx+11: idx+22]
+        if len(vid) != 11 or vid in seen:
+            idx += 10; continue
+        chunk = html[idx: idx+4000]
+        m_title = re.search(r'"title":\s*\{\s*"runs":\s*\[\s*\{\s*"text":"([^"]+)"', chunk)
+        m_ago = re.search(r'"publishedTimeText":\s*\{\s*"simpleText":"([^"]+)"', chunk)
+        if not m_title: idx += 10; continue
+        title = m_title.group(1)
+        ago = m_ago.group(1) if m_ago else ''
+        idx += 10
         if not is_course_title(title): continue
-        if not any(x in ago.lower() for x in ("hour", "minute", "day")):
+        if ago and not any(x in ago.lower() for x in ("hour", "minute", "day", "streamed")):
             continue
         seen.add(vid)
         out.append({"date": day, "title": title, "url": f"https://www.youtube.com/watch?v={vid}", "published": ago})
