@@ -47,7 +47,7 @@ def is_course_title(title: str) -> bool:
 
 def parse_search(html: str, day: str, seen: set[str]) -> list[dict]:
     out = []
-    for m in re.finditer(r'"videoRenderer":\{"videoId":"([A-Za-z0-9_-]{11})".*?"title":\{"runs":\[\{"text":"([^"]+)".*?"publishedTimeText":\{"simpleText":"([^"]+)"', html):
+    for m in re.finditer(r'"videoRenderer":\s*\{\s*"videoId":"([A-Za-z0-9_-]{11})".*?"title":\s*\{\s*"runs":\s*\[\s*\{\s*"text":"([^"]+)".*?"publishedTimeText":\s*\{\s*"simpleText":"([^"]+)"', html):
         vid, title, ago = m.group(1), m.group(2), m.group(3)
         if vid in seen: continue
         if not is_course_title(title): continue
