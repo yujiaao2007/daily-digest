@@ -8,18 +8,15 @@ def post_json(url, payload, headers):
     return urllib.request.urlopen(req,timeout=30).read().decode("utf-8","ignore")
 
 def parse_playlist_videos(html_text):
-    out=[]; idx=0; seen=set()
-    while True:
-        idx=html_text.find('"videoId":"', idx)
-        if idx<0: break
-        vid=html_text[idx+11:idx+22]; idx+=10
-        if len(vid)!=11 or vid in seen: continue
-        chunk=html_text[idx-200: idx+9000]
-        m_title=re.search(r'"title":\s*\{\s*"runs":\s*\[\s*\{\s*"text":"([^"]+)"', chunk)
-        m_ch=re.search(r'"ownerText":\s*\{\s*"runs":\s*\[\s*\{\s*"text":"([^"]+)"', chunk)
-        if not m_title: continue
+    out=[]; seen=set()
+    for m in re.finditer(r'"videoId":"([A-Za-z0-9_-]{11})"', html_text):
+        vid=m.group(1)
+        if vid in seen: continue
+        chunk=html_text[m.end():m.end()+8000]
+        mt=re.search(r'"title":\s*\{\s*"runs":\s*\[\s*\{\s*"text":"([^"]+)"', chunk)
+        if not mt: continue
         seen.add(vid)
-        out.append({"video_id":vid,"title":html.unescape(m_title.group(1)),"channel":html.unescape(m_ch.group(1)) if m_ch else ""})
+        out.append({"video_id":vid,"title":html.unescape(mt.group(1)),"channel":""})
     return out
 
 def get_published(video_id):
