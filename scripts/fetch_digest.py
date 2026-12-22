@@ -186,14 +186,19 @@ def fetch_youtube(day: str) -> list[dict]:
         for pub, vid, title in entries:
             if not vid or vid in seen:
                 continue
-            # 接受当天或前一天（时区差）；记录真实发布日期
-            if not (pub.startswith(day) or pub == day):
+            # 只保留当天（24小时内）的视频
+            keep = False
+            if pub.startswith(day) or pub == day:
+                keep = True
+            else:
                 try:
-                    pdate = (dt.datetime.fromisoformat(pub.replace("Z", "+00:00")).astimezone(dt.timezone.utc) - dt.timedelta(days=1)).date().isoformat()
+                    pd = dt.datetime.fromisoformat(pub.replace("Z", "+00:00"))
+                    now = dt.datetime.now(dt.timezone.utc)
+                    keep = (now - pd).total_seconds() <= 24 * 3600
                 except Exception:
-                    pdate = ""
-                if pdate != day:
-                    continue
+                    keep = False
+            if not keep:
+                continue
             seen.add(vid)
             out.append({
                 "platform": "YouTube",
