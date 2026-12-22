@@ -1,34 +1,30 @@
 # -*- coding: utf-8 -*-
 """每日 YouTube 大学/研究生课程视频抓取器。
-输出 JSON：list of {"date","title","url"}
-只保留视频完整链接（url）。
+只保留：课程/讲座类视频，带完整链接、课程名、发布日期、频道名。
+按发布日期（UTC）分组输出 YYYY-MM-DD.json。
 """
 from __future__ import annotations
-import datetime as dt, json, re, sys, time, urllib.parse, urllib.request
+import datetime as dt, html, json, re, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 
 SEARCH_QUERIES = [
-    "university lecture course", "graduate lecture course", "seminar course",
-    "MIT OpenCourseWare", "physics lecture", "chemistry lecture", "mathematics lecture",
-    "computer science lecture", "linear algebra lecture", "statistical mechanics lecture",
-    "quantum mechanics lecture", "organic chemistry lecture", "calculus lecture",
-    "machine learning course", "academic seminar", "university course lecture",
+    "MIT OpenCourseWare lecture", "Stanford university lecture", "Harvard university lecture",
+    "Yale university course lecture", "Caltech lecture", "university lecture course",
+    "graduate seminar lecture", "physics lecture university", "chemistry lecture university",
+    "mathematics lecture university", "computer science lecture university",
+    "linear algebra lecture", "statistical mechanics lecture", "quantum mechanics lecture",
+    "organic chemistry lecture", "calculus lecture university", "machine learning course lecture",
 ]
 
 CHANNELS = {
     "MIT OpenCourseWare": "UCEBb1b_L6zDS3xTUrIALZOw",
 }
 
-COURSE_HINTS = (
-    "lecture","course","seminar","university","college","class","lesson","workshop",
-    "introduction","advanced","graduate","undergraduate","phd","professor","physics",
-    "chemistry","mathematics","math","calculus","linear algebra","statistics","mechanics",
-    "thermodynamics","quantum","organic","analysis","algorithm","computer science",
-    "machine learning","economics","biology","academic",
-)
+UNIVERSITY_HINTS = ("mit", "stanford", "harvard", "yale", "princeton", "caltech", "berkeley", "oxford", "cambridge", "cmu", "carnegie", "columbia", "cornell", "chicago", "physics", "chemistry", "mathematics", "math", "computer science", "calculus", "algebra", "mechanics", "thermodynamics", "quantum", "organic", "seminar", "lecture", "course")
+K12_BLOCK = ("ap seminar", "ap ", "sat ", "act ", "gcse", "a-level", "high school", "middle school", "k-12", "tiktok", "shorts", "vlog", "reaction", "gameplay", "minecraft", "fortnite", "prank")
 
 def get(url: str, timeout: int = 25) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"})
@@ -41,62 +37,98 @@ def get(url: str, timeout: int = 25) -> str:
             last = e; time.sleep(1.5)
     raise last
 
-def is_course_title(title: str) -> bool:
-    t = title.lower()
-    return any(k in t for k in COURSE_HINTS)
+def clean(s: str) -> str:
+    return html.unescape(s.replace("\\u0026", "&").replace("\\/", "/").strip())
 
-def parse_search(html: str, day: str, seen: set[str]) -> list[dict]:
+def is_course(title: str, channel: str = "") -> bool:
+    low = (title + " " + channel).lower()
+    if any(b in low for b in K12_BLOCK): return False
+    return any(h in low for h in UNIVERSITY_HINTS)
+
+def parse_video_entries(html_text: str) -> list[dict]:
     out = []
-    # YouTube search JSON: find videoRenderer chunks (brace-depth scan is robust)
     idx = 0
     while True:
-        idx = html.find('"videoId":"', idx)
+        idx = html_text.find('"videoId":"', idx)
         if idx < 0: break
-        vid = html[idx+11: idx+22]
-        if len(vid) != 11 or vid in seen:
+        vid = html_text[idx+11: idx+22]
+        if len(vid) != 11:
             idx += 10; continue
-        chunk = html[idx: idx+4000]
+        chunk = html_text[idx: idx+7000]
         m_title = re.search(r'"title":\s*\{\s*"runs":\s*\[\s*\{\s*"text":"([^"]+)"', chunk)
+        m_channel = re.search(r'"ownerText":\s*\{\s*"runs":\s*\[\s*\{\s*"text":"([^"]+)"', chunk)
         m_ago = re.search(r'"publishedTimeText":\s*\{\s*"simpleText":"([^"]+)"', chunk)
-        if not m_title: idx += 10; continue
-        title = m_title.group(1)
-        ago = m_ago.group(1) if m_ago else ''
         idx += 10
-        if not is_course_title(title): continue
-        if ago and not any(x in ago.lower() for x in ("hour", "minute", "day", "streamed")):
+        if not m_title: continue
+        title = clean(m_title.group(1))
+        channel = clean(m_channel.group(1)) if m_channel else ""
+        if not is_course(title, channel): continue
+        if m_ago and "streamed" in m_ago.group(1).lower():
             continue
-        seen.add(vid)
-        out.append({"date": day, "title": title, "url": f"https://www.youtube.com/watch?v={vid}", "published": ago})
+        out.append({"video_id": vid, "title": title, "channel": channel, "ago": m_ago.group(1) if m_ago else ""})
     return out
+
+def get_video_published(video_id: str) -> str:
+    try:
+        html_text = get(f"https://www.youtube.com/watch?v={video_id}")
+        m = re.search(r'"publishDate":"([^"]+)"', html_text) or re.search(r'"uploadDate":"([^"]+)"', html_text)
+        if m: return m.group(1)
+    except Exception:
+        pass
+    return ""
 
 def main():
     day = sys.argv[1] if len(sys.argv) > 1 else dt.datetime.now(dt.timezone.utc).date().isoformat()
-    seen = set(); videos = []
+    seen = {}
     for q in SEARCH_QUERIES:
         try:
-            url = "https://www.youtube.com/results?search_query=" + urllib.parse.quote(q) + "&sp=CAI%253D"  # sort by upload date
-            html = get(url)
-            videos += parse_search(html, day, seen)
+            url = "https://www.youtube.com/results?search_query=" + urllib.parse.quote(q) + "&sp=CAI%253D"
+            for e in parse_video_entries(get(url)):
+                if e["video_id"] not in seen:
+                    seen[e["video_id"]] = e
         except Exception as e:
             print(f"[WARN] search {q}: {e}", file=sys.stderr)
-    # channel RSS supplement
     for name, cid in CHANNELS.items():
         try:
             xml = get(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}")
             for e in re.findall(r"<entry>(.*?)</entry>", xml, re.S):
-                pub = re.search(r"<published>(.*?)</published>", e)
                 vid = re.search(r"<yt:videoId>(.*?)</yt:videoId>", e)
                 title = re.search(r"<title>(.*?)</title>", e)
-                if not (pub and vid and title): continue
-                if vid.group(1) in seen: continue
-                if not (pub.group(1).startswith(day)): continue
-                if not is_course_title(title.group(1)): continue
-                seen.add(vid.group(1))
-                videos.append({"date": day, "title": title.group(1), "url": f"https://www.youtube.com/watch?v={vid.group(1)}", "published": pub.group(1)})
+                pub = re.search(r"<published>(.*?)</published>", e)
+                if not (vid and title): continue
+                v = vid.group(1)
+                if v in seen: continue
+                if not is_course(title.group(1), name): continue
+                seen[v] = {"video_id": v, "title": clean(title.group(1)), "channel": name, "ago": "", "published": pub.group(1) if pub else ""}
         except Exception as e:
             print(f"[WARN] channel {name}: {e}", file=sys.stderr)
-    out = ROOT / f"{day}.json"
-    out.write_text(json.dumps({"date": day, "videos": videos}, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[OK] {day}: {len(videos)} videos -> {out}")
+    videos = []
+    for v in seen.values():
+        pub = v.get("published") or get_video_published(v["video_id"])
+        vid_day = ""
+        try:
+            vid_day = dt.datetime.fromisoformat(pub.replace("Z", "+00:00")).astimezone(dt.timezone.utc).date().isoformat()
+        except Exception:
+            vid_day = ""
+        if not vid_day: continue
+        if abs((dt.date.fromisoformat(vid_day) - dt.date.fromisoformat(day)).days) > 1:
+            continue
+        videos.append({"course": v["channel"] or "YouTube", "title": v["title"], "url": f"https://www.youtube.com/watch?v={v['video_id']}", "published": pub, "date": vid_day})
+    by_day = {}
+    for x in videos:
+        by_day.setdefault(x["date"], []).append(x)
+    for d, items in by_day.items():
+        out = ROOT / f"{d}.json"
+        old = []
+        if out.exists():
+            try: old = json.loads(out.read_text(encoding="utf-8")).get("videos", [])
+            except Exception: old = []
+        merged = {x["url"]: x for x in old}
+        for x in items: merged[x["url"]] = x
+        out.write_text(json.dumps({"date": d, "videos": list(merged.values())}, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"[OK] {d}: {len(merged)} videos -> {out}")
+    if not by_day:
+        print("[OK] no videos", file=sys.stderr)
+
 if __name__ == "__main__":
     main()
