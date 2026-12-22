@@ -9,6 +9,10 @@ on:
         description: "Optional date range, e.g. 2026-12-01..2026-12-22"
         required: false
         default: ""
+      fix_youtube_input:
+        description: "Optional: video_id,date (e.g. TEmTEukFA_Q,2026-12-01) to fix one mismatched entry"
+        required: false
+        default: ""
 
 jobs:
   fetch:
@@ -27,6 +31,12 @@ jobs:
           else
             python scripts/fetch_youtube.py
           fi
+      - name: Fix one mismatched entry
+        if: ${{ github.event.inputs.fix_youtube_input != '' }}
+        run: |
+          VID=$(echo "${{ github.event.inputs.fix_youtube_input }}" | cut -d, -f1)
+          DAY=$(echo "${{ github.event.inputs.fix_youtube_input }}" | cut -d, -f2)
+          python scripts/fix_titles.py "$VID" "$DAY"
       - name: Render index
         run: python scripts/render_site.py
       - name: Commit
