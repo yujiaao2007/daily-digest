@@ -20,8 +20,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Probe
-        run: python scripts/_probe_yt.py
       - name: Fetch YouTube courses
         run: |
           if [ -n "${{ github.event.inputs.day_range }}" ]; then
@@ -29,8 +27,6 @@ jobs:
           else
             python scripts/fetch_youtube.py
           fi
-      - name: Backfill December (channel pages)
-        run: python scripts/backfill_youtube.py
       - name: Render index
         run: python scripts/render_site.py
       - name: Commit
