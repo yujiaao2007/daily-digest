@@ -29,6 +29,8 @@ jobs:
           else
             python scripts/fetch_youtube.py
           fi
+      - name: Backfill December (channel pages)
+        run: python scripts/backfill_youtube.py
       - name: Render index
         run: python scripts/render_site.py
       - name: Commit
