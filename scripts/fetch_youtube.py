@@ -20,10 +20,6 @@ SEARCH_QUERIES = [
 
 CHANNELS = {
     "MIT OpenCourseWare": "UCEBb1b_L6zDS3xTUrIALZOw",
-    "YaleCourses": "UC4EY_qnSeAP1xPYXgkyf3Cw",
-    "Harvard University": "UCvczqocdOQwP1p8Fbd9j-bg",
-    "Stanford": "UC4U_IBE4Jqk2YpB8A7Qb4pA",
-    "Caltech": "UCwQ42HnL4tZ2n7b5xH6Y7wQ",
 }
 
 COURSE_HINTS = (
@@ -51,7 +47,7 @@ def is_course_title(title: str) -> bool:
 
 def parse_search(html: str, day: str, seen: set[str]) -> list[dict]:
     out = []
-    for m in re.finditer(r'\\{"videoRenderer":\\{"videoId":"([A-Za-z0-9_-]{11})".*?"title":\\{"runs":\\[\\{"text":"([^"]+)".*?"publishedTimeText":\\{"simpleText":"([^"]+)"', html):
+    for m in re.finditer(r'"videoRenderer":\{"videoId":"([A-Za-z0-9_-]{11})".*?"title":\{"runs":\[\{"text":"([^"]+)".*?"publishedTimeText":\{"simpleText":"([^"]+)"', html):
         vid, title, ago = m.group(1), m.group(2), m.group(3)
         if vid in seen: continue
         if not is_course_title(title): continue
