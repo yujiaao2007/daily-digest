@@ -1,6 +1,6 @@
 {
   "date": "2026-12-22",
-  "generated": "2026-12-22T09:55:13.863516+00:00",
+  "generated": "2026-12-22T09:57:18.265701+00:00",
   "posts": [
     {
       "platform": "Hacker News",
@@ -186,6 +186,166 @@
       "text": "",
       "image": "",
       "created": "2026-12-22 00:41:05"
+    },
+    {
+      "platform": "YouTube",
+      "title": "MIT OpenCourseWare：Lecture 3: Hash Functions",
+      "score": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=oaBAOJ3BLcw",
+      "text": "",
+      "image": "",
+      "created": "2026-12-21T15:36:23+00:00"
+    },
+    {
+      "platform": "YouTube",
+      "title": "MIT OpenCourseWare：Lecture 5: Consensus 101",
+      "score": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=HIm64DPyD2M",
+      "text": "",
+      "image": "",
+      "created": "2026-12-21T15:36:22+00:00"
+    },
+    {
+      "platform": "YouTube",
+      "title": "MIT OpenCourseWare：Lectures 14 and 15: Programmability in Ethereum",
+      "score": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=CHKVgyfVuO8",
+      "text": "",
+      "image": "",
+      "created": "2026-12-21T15:36:20+00:00"
+    },
+    {
+      "platform": "YouTube",
+      "title": "MIT OpenCourseWare：Lecture 13': BitVM and Bitcoin Rollups",
+      "score": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=fW3ZikZpGoQ",
+      "text": "",
+      "image": "",
+      "created": "2026-12-21T15:36:18+00:00"
+    },
+    {
+      "platform": "YouTube",
+      "title": "MIT OpenCourseWare：Lecture 10: Money Programmability",
+      "score": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=ioB4fwgfXaw",
+      "text": "",
+      "image": "",
+      "created": "2026-12-21T15:36:16+00:00"
+    },
+    {
+      "platform": "YouTube",
+      "title": "MIT OpenCourseWare：Lecture 21: Laws and Regulation",
+      "score": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=-bx3-ZJVd98",
+      "text": "",
+      "image": "",
+      "created": "2026-12-21T15:36:15+00:00"
+    },
+    {
+      "platform": "YouTube",
+      "title": "MIT OpenCourseWare：Lecture 4: Cryptographic Commitments and Digital Signatures",
+      "score": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=PXzlQtsJxvs",
+      "text": "",
+      "image": "",
+      "created": "2026-12-21T15:36:13+00:00"
+    },
+    {
+      "platform": "YouTube",
+      "title": "MIT OpenCourseWare：Lectures 7 and 8: Mining, Forks, and Governance",
+      "score": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=cVApLJm41Bg",
+      "text": "",
+      "image": "",
+      "created": "2026-12-21T15:36:11+00:00"
+    },
+    {
+      "platform": "YouTube",
+      "title": "MIT OpenCourseWare：Lecture 9: Synchronization and Verification",
+      "score": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=jhzdnvM-47s",
+      "text": "",
+      "image": "",
+      "created": "2026-12-21T15:36:10+00:00"
+    },
+    {
+      "platform": "YouTube",
+      "title": "MIT OpenCourseWare：Lecture 13: Scalability (continued)",
+      "score": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=qlxgLrNZQG0",
+      "text": "",
+      "image": "",
+      "created": "2026-12-21T15:36:08+00:00"
+    },
+    {
+      "platform": "YouTube",
+      "title": "MIT OpenCourseWare：Lecture 1: Nature of Money and Payments",
+      "score": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=_lwrR86LnyU",
+      "text": "",
+      "image": "",
+      "created": "2026-12-21T15:36:06+00:00"
+    },
+    {
+      "platform": "YouTube",
+      "title": "MIT OpenCourseWare：Lecture 12: Scalability",
+      "score": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=7wBs0pkZViY",
+      "text": "",
+      "image": "",
+      "created": "2026-12-21T15:36:04+00:00"
+    },
+    {
+      "platform": "YouTube",
+      "title": "MIT OpenCourseWare：Lecture 19: Market Incentives",
+      "score": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=Dd3kR_FSwso",
+      "text": "",
+      "image": "",
+      "created": "2026-12-21T15:36:02+00:00"
+    },
+    {
+      "platform": "YouTube",
+      "title": "MIT OpenCourseWare：Lecture 17: Privacy—Zero Knowledge Proofs",
+      "score": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=dAhgqmvBiyo",
+      "text": "",
+      "image": "",
+      "created": "2026-12-21T15:36:01+00:00"
+    },
+    {
+      "platform": "YouTube",
+      "title": "MIT OpenCourseWare：Lecture 5: Consensus 101 (Continued)",
+      "score": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=3SSm4yZRvNk",
+      "text": "",
+      "image": "",
+      "created": "2026-12-21T15:35:59+00:00"
+    },
+    {
+      "platform": "YouTube",
+      "title": "TED：Clean Energy Got 99% Cheaper. Why Aren’t We Using It More? | Tom Steyer, Amy Harder | TED",
+      "score": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=rctEOVDSdYw",
+      "text": "",
+      "image": "",
+      "created": "2026-12-21T16:00:30+00:00"
     }
   ]
 }
