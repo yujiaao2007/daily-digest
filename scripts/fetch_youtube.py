@@ -115,13 +115,23 @@ def main():
         except Exception as e:
             print(f"[WARN] channel {name}: {e}", file=sys.stderr)
     # 用 oEmbed 核对/纠正每条视频的真实标题与频道（避免搜索结果解析错位）
+    GOOD_HINTS = ("lecture", "course", "seminar", "university", "college", "professor", "prof.", "mit", "stanford", "harvard", "yale", "princeton", "caltech", "berkeley", "oxford", "cambridge", "open course")
+    BAD_HINTS = ("short", "#shorts", "vlog", "reaction", "gameplay", "prank", "training session", "tutorial for beginners", "song", "music", "trailer", "movie", "review", "unboxing", "vlog", "reacts")
+    kept = {}
     for vid, v in list(seen.items()):
         meta = get_oembed(vid)
         if meta.get("title"):
-            v["title"] = meta["title"]
+            v["title"] = meta["title"].replace("\\", "").strip()
         if meta.get("channel"):
             v["channel"] = meta["channel"]
+        low = (v.get("title", "") + " " + v.get("channel", "")).lower()
+        if any(b in low for b in BAD_HINTS):
+            continue
+        if not any(g in low for g in GOOD_HINTS):
+            continue
+        kept[vid] = v
         time.sleep(0.1)
+    seen = kept
 
     videos = []
     for v in seen.values():
