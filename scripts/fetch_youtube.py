@@ -77,6 +77,18 @@ def get_video_published(video_id: str) -> str:
         pass
     return ""
 
+def get_oembed(video_id: str) -> dict:
+    """用 YouTube oEmbed 接口拿该视频的真实标题和频道名（最可靠，不受搜索结果解析影响）。"""
+    try:
+        u = "https://www.youtube.com/oembed?url=" + urllib.parse.quote(f"https://www.youtube.com/watch?v={video_id}", safe="") + "&format=json"
+        req = urllib.request.Request(u, headers={"User-Agent": UA, "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            j = json.loads(r.read().decode("utf-8", "ignore"))
+        return {"title": html.unescape(j.get("title") or ""), "channel": html.unescape(j.get("author_name") or "")}
+    except Exception:
+        return {}
+
+
 def main():
     day = sys.argv[1] if len(sys.argv) > 1 else dt.datetime.now(dt.timezone.utc).date().isoformat()
     seen = {}
@@ -102,6 +114,15 @@ def main():
                 seen[v] = {"video_id": v, "title": clean(title.group(1)), "channel": name, "ago": "", "published": pub.group(1) if pub else ""}
         except Exception as e:
             print(f"[WARN] channel {name}: {e}", file=sys.stderr)
+    # 用 oEmbed 核对/纠正每条视频的真实标题与频道（避免搜索结果解析错位）
+    for vid, v in list(seen.items()):
+        meta = get_oembed(vid)
+        if meta.get("title"):
+            v["title"] = meta["title"]
+        if meta.get("channel"):
+            v["channel"] = meta["channel"]
+        time.sleep(0.1)
+
     videos = []
     for v in seen.values():
         pub = v.get("published") or get_video_published(v["video_id"])
@@ -123,7 +144,8 @@ def main():
         else:
             if abs((dt.date.fromisoformat(vid_day) - dt.date.fromisoformat(day)).days) > 1:
                 continue
-        videos.append({"course": v["channel"] or "YouTube", "title": v["title"], "url": f"https://www.youtube.com/watch?v={v['video_id']}", "published": pub, "date": vid_day})
+        title = v["title"].replace("\\", "").strip()
+        videos.append({"course": v["channel"] or "YouTube", "title": title, "url": f"https://www.youtube.com/watch?v={v['video_id']}", "published": pub, "date": vid_day})
     by_day = {}
     for x in videos:
         by_day.setdefault(x["date"], []).append(x)
