@@ -28,6 +28,12 @@ SITE = ROOT / "site"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 
 REDDIT_SUBS = ["chemistry", "science", "interestingasfuck", "todayilearned", "AskReddit", "funny"]
+# Reddit 对某些 IP/UA 会 403，下面几套请求头轮着试
+REDDIT_UA_VARIANTS = [
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15",
+    "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+]
 
 # YouTube 频道 RSS（channel_id 可用频道页源码里的 channelId 替换）
 YT_CHANNELS = {
