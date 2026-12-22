@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-21",
+  "videos": [
+    {
+      "course": "Stanford Graduate School of Business",
+      "title": "Conducting Effective Negotiations",
+      "url": "https://www.youtube.com/watch?v=d96neVlJKdY",
+      "published": "2026-12-21T11:22:44-08:00",
+      "date": "2026-12-21"
+    },
+    {
+      "course": "MIT OpenCourseWare",
+      "title": "Lecture 3: Hash Functions",
+      "url": "https://www.youtube.com/watch?v=oaBAOJ3BLcw",
+      "published": "2026-12-21T15:36:23+00:00",
+      "date": "2026-12-21"
+    },
+    {
+      "course": "MIT OpenCourseWare",
+      "title": "Lecture 5: Consensus 101",
+      "url": "https://www.youtube.com/watch?v=HIm64DPyD2M",
+      "published": "2026-12-21T15:36:22+00:00",
+      "date": "2026-12-21"
+    },
+    {
+      "course": "MIT OpenCourseWare",
+      "title": "Lectures 14 and 15: Programmability in Ethereum",
+      "url": "https://www.youtube.com/watch?v=CHKVgyfVuO8",
+      "published": "2026-12-21T15:36:20+00:00",
+      "date": "2026-12-21"
+    },
+    {
+      "course": "MIT OpenCourseWare",
+      "title": "Lecture 13': BitVM and Bitcoin Rollups",
+      "url": "https://www.youtube.com/watch?v=fW3ZikZpGoQ",
+      "published": "2026-12-21T15:36:18+00:00",
+      "date": "2026-12-21"
+    },
+    {
+      "course": "MIT OpenCourseWare",
+      "title": "Lecture 10: Money Programmability",
+      "url": "https://www.youtube.com/watch?v=ioB4fwgfXaw",
+      "published": "2026-12-21T15:36:16+00:00",
+      "date": "2026-12-21"
+    },
+    {
+      "course": "MIT OpenCourseWare",
+      "title": "Lecture 21: Laws and Regulation",
+      "url": "https://www.youtube.com/watch?v=-bx3-ZJVd98",
+      "published": "2026-12-21T15:36:15+00:00",
+      "date": "2026-12-21"
+    },
+    {
+      "course": "MIT OpenCourseWare",
+      "title": "Lecture 4: Cryptographic Commitments and Digital Signatures",
+      "url": "https://www.youtube.com/watch?v=PXzlQtsJxvs",
+      "published": "2026-12-21T15:36:13+00:00",
+      "date": "2026-12-21"
+    },
+    {
+      "course": "MIT OpenCourseWare",
+      "title": "Lectures 7 and 8: Mining, Forks, and Governance",
+      "url": "https://www.youtube.com/watch?v=cVApLJm41Bg",
+      "published": "2026-12-21T15:36:11+00:00",
+      "date": "2026-12-21"
+    },
+    {
+      "course": "MIT OpenCourseWare",
+      "title": "Lecture 9: Synchronization and Verification",
+      "url": "https://www.youtube.com/watch?v=jhzdnvM-47s",
+      "published": "2026-12-21T15:36:10+00:00",
+      "date": "2026-12-21"
+    },
+    {
+      "course": "MIT OpenCourseWare",
+      "title": "Lecture 13: Scalability (continued)",
+      "url": "https://www.youtube.com/watch?v=qlxgLrNZQG0",
+      "published": "2026-12-21T15:36:08+00:00",
+      "date": "2026-12-21"
+    },
+    {
+      "course": "MIT OpenCourseWare",
+      "title": "Lecture 12: Scalability",
+      "url": "https://www.youtube.com/watch?v=7wBs0pkZViY",
+      "published": "2026-12-21T15:36:04+00:00",
+      "date": "2026-12-21"
+    },
+    {
+      "course": "MIT OpenCourseWare",
+      "title": "Lecture 19: Market Incentives",
+      "url": "https://www.youtube.com/watch?v=Dd3kR_FSwso",
+      "published": "2026-12-21T15:36:02+00:00",
+      "date": "2026-12-21"
+    },
+    {
+      "course": "MIT OpenCourseWare",
+      "title": "Lecture 17: Privacy—Zero Knowledge Proofs",
+      "url": "https://www.youtube.com/watch?v=dAhgqmvBiyo",
+      "published": "2026-12-21T15:36:01+00:00",
+      "date": "2026-12-21"
+    },
+    {
+      "course": "MIT OpenCourseWare",
+      "title": "Lecture 5: Consensus 101 (Continued)",
+      "url": "https://www.youtube.com/watch?v=3SSm4yZRvNk",
+      "published": "2026-12-21T15:35:59+00:00",
+      "date": "2026-12-21"
+    }
+  ]
+}
