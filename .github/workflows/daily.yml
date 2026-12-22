@@ -27,8 +27,12 @@ jobs:
       - name: Fetch YouTube courses
         if: ${{ github.event.inputs.fix_youtube_input == '' }}
         run: |
+          TODAY_UTC=$(date -u +%F)
           if [ -n "${{ github.event.inputs.day_range }}" ]; then
             python scripts/fetch_youtube.py "${{ github.event.inputs.day_range }}"
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
+            # 每天 UTC0（北京 8 点）抓“昨天(UTC)”及其前后 1 天窗口内的视频
+            python scripts/fetch_youtube.py "$TODAY_UTC"
           else
             python scripts/fetch_youtube.py
           fi
