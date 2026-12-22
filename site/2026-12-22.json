@@ -1,5 +1,181 @@
 {
   "date": "2026-12-22",
-  "generated": "2026-12-22T08:32:39.575982+00:00",
-  "posts": []
+  "generated": "2026-12-22T09:00:32.946572+00:00",
+  "posts": [
+    {
+      "platform": "Hacker News",
+      "title": "\"I can't give you that tokenizer\"",
+      "score": 1915,
+      "comments": 561,
+      "url": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
+      "hn_url": "https://news.ycombinator.com/item?id=50999227",
+      "text": "",
+      "image": "",
+      "created": "2026-12-21T23:34:20Z"
+    },
+    {
+      "platform": "Hacker News",
+      "title": "Opus 5.6 and Sonnet 5.6",
+      "score": 1165,
+      "comments": 1267,
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "hn_url": "https://news.ycombinator.com/item?id=50995718",
+      "text": "",
+      "image": "",
+      "created": "2026-12-21T19:36:02Z"
+    },
+    {
+      "platform": "Hacker News",
+      "title": "Pi Roam",
+      "score": 809,
+      "comments": 228,
+      "url": "https://pi.dev/roam",
+      "hn_url": "https://news.ycombinator.com/item?id=50993391",
+      "text": "",
+      "image": "",
+      "created": "2026-12-21T17:05:56Z"
+    },
+    {
+      "platform": "Hacker News",
+      "title": "Upload your agent logs to accelerate open-source LLM research",
+      "score": 701,
+      "comments": 247,
+      "url": "https://commontraces.org/",
+      "hn_url": "https://news.ycombinator.com/item?id=50996047",
+      "text": "",
+      "image": "",
+      "created": "2026-12-21T19:52:37Z"
+    },
+    {
+      "platform": "Hacker News",
+      "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
+      "score": 597,
+      "comments": 237,
+      "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
+      "hn_url": "https://news.ycombinator.com/item?id=51000839",
+      "text": "",
+      "image": "",
+      "created": "2026-12-22T02:18:16Z"
+    },
+    {
+      "platform": "Hacker News",
+      "title": "Kimi K3.2 Flash",
+      "score": 541,
+      "comments": 110,
+      "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+      "hn_url": "https://news.ycombinator.com/item?id=51000756",
+      "text": "",
+      "image": "",
+      "created": "2026-12-22T02:10:43Z"
+    },
+    {
+      "platform": "Hacker News",
+      "title": "Opus 5.6 blocks any research in number theory and algebraic geometry",
+      "score": 499,
+      "comments": 95,
+      "url": "https://twitter.com/littmath/status/2135122318204526837",
+      "hn_url": "https://news.ycombinator.com/item?id=50999499",
+      "text": "",
+      "image": "",
+      "created": "2026-12-21T23:59:00Z"
+    },
+    {
+      "platform": "Hacker News",
+      "title": "Google Antigravity on Android and iOS",
+      "score": 476,
+      "comments": 156,
+      "url": "https://antigravity.google/blog/antigravity-mobile/",
+      "hn_url": "https://news.ycombinator.com/item?id=50994007",
+      "text": "",
+      "image": "",
+      "created": "2026-12-21T17:48:14Z"
+    },
+    {
+      "platform": "Hacker News",
+      "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
+      "score": 423,
+      "comments": 124,
+      "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+      "hn_url": "https://news.ycombinator.com/item?id=51002442",
+      "text": "",
+      "image": "",
+      "created": "2026-12-22T06:05:14Z"
+    },
+    {
+      "platform": "Hacker News",
+      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+      "score": 406,
+      "comments": 66,
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "hn_url": "https://news.ycombinator.com/item?id=50999634",
+      "text": "",
+      "image": "",
+      "created": "2026-12-22T00:09:39Z"
+    },
+    {
+      "platform": "Hacker News",
+      "title": "Anthropic and Opus 5.6 safeguards block researching your own family tree",
+      "score": 360,
+      "comments": 59,
+      "url": "https://news.ycombinator.com/item?id=51000903",
+      "hn_url": "https://news.ycombinator.com/item?id=51000903",
+      "text": "",
+      "image": "",
+      "created": "2026-12-22T02:25:42Z"
+    },
+    {
+      "platform": "Hacker News",
+      "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
+      "score": 309,
+      "comments": 91,
+      "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "hn_url": "https://news.ycombinator.com/item?id=50992330",
+      "text": "",
+      "image": "",
+      "created": "2026-12-21T15:50:02Z"
+    },
+    {
+      "platform": "Hacker News",
+      "title": "Git 2.98",
+      "score": 213,
+      "comments": 65,
+      "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+      "hn_url": "https://news.ycombinator.com/item?id=50994523",
+      "text": "",
+      "image": "",
+      "created": "2026-12-21T18:24:44Z"
+    },
+    {
+      "platform": "Hacker News",
+      "title": "Apple Container (2025)",
+      "score": 205,
+      "comments": 43,
+      "url": "https://github.com/apple/container",
+      "hn_url": "https://news.ycombinator.com/item?id=50999318",
+      "text": "",
+      "image": "",
+      "created": "2026-12-21T23:42:42Z"
+    },
+    {
+      "platform": "Hacker News",
+      "title": "Ask HN: Where did you move to from Claude Code",
+      "score": 173,
+      "comments": 83,
+      "url": "https://news.ycombinator.com/item?id=51002896",
+      "hn_url": "https://news.ycombinator.com/item?id=51002896",
+      "text": "",
+      "image": "",
+      "created": "2026-12-22T07:21:28Z"
+    },
+    {
+      "platform": "Lobsters",
+      "title": "How to search documents we can’t read",
+      "score": 1,
+      "comments": 0,
+      "url": "https://confer.to/blog/2026/08/private-ai-document-search/",
+      "text": "",
+      "image": "",
+      "created": "2026-12-22 00:41:05"
+    }
+  ]
 }
