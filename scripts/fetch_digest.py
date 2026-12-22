@@ -186,6 +186,8 @@ def fetch_youtube(day: str) -> list[dict]:
         except Exception as e:  # noqa: BLE001
             print(f"[WARN] youtube page {name}: {e}", file=sys.stderr)
         print(f"[DBG] yt after page {name} entries={len(entries)}", file=sys.stderr)
+        for _p, _v, _t in entries[:3]:
+            print(f"[DBG] yt top {name} pub={_p!r} title={_t[:50]!r}", file=sys.stderr)
         for pub, vid, title in entries:
             if not vid or vid in seen:
                 continue
