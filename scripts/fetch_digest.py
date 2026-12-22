@@ -25,15 +25,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
-UA = "Mozilla/5.0 (compatible; DailyDigestBot/1.0; +https://github.com/)"
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 
-REDDIT_SUBS = ["chemistry", "science", "interestingasfuck", "todayilearned", "askscience"]
+REDDIT_SUBS = ["chemistry", "science", "interestingasfuck", "todayilearned", "AskReddit", "funny"]
 
 # YouTube 频道 RSS（channel_id 可用频道页源码里的 channelId 替换）
 YT_CHANNELS = {
     "MIT OpenCourseWare": "UCEBb1b_L6zDS3xTUrIALZOw",
     "3Blue1Brown": "UCYO_jab_esuFRV4b17AJtAw",
     "Kurzgesagt": "UCsXVk37bltHxD1rDPwtNM8Q",
+    "TED": "UCAuUUnT6oDeKwE6v1NGQxug",
+    "Veritasium": "UCHnyfMqiRRG1u-2MsSQLbXA",
 }
 
 
