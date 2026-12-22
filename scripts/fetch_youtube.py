@@ -111,8 +111,18 @@ def main():
         except Exception:
             vid_day = ""
         if not vid_day: continue
-        if abs((dt.date.fromisoformat(vid_day) - dt.date.fromisoformat(day)).days) > 1:
-            continue
+        # 允许指定日期范围：day 可以是 "YYYY-MM-DD" 或 "YYYY-MM-DD..YYYY-MM-DD" 或环境变量 START..END
+        rng = day.split("..") if ".." in day else None
+        if rng:
+            try:
+                d0, d1 = dt.date.fromisoformat(rng[0]), dt.date.fromisoformat(rng[1])
+                vd = dt.date.fromisoformat(vid_day)
+                if not (d0 <= vd <= d1): continue
+            except Exception:
+                continue
+        else:
+            if abs((dt.date.fromisoformat(vid_day) - dt.date.fromisoformat(day)).days) > 1:
+                continue
         videos.append({"course": v["channel"] or "YouTube", "title": v["title"], "url": f"https://www.youtube.com/watch?v={v['video_id']}", "published": pub, "date": vid_day})
     by_day = {}
     for x in videos:
