@@ -69,11 +69,18 @@ def get_json(url: str) -> dict:
 def fetch_reddit(day: str) -> list[dict]:
     out = []
     for sub in REDDIT_SUBS:
+        # Reddit API 返回 {"data":{"children":[...]}}
         u = f"https://www.reddit.com/r/{sub}/top.json?t=day&limit=8"
-        try:
-            j = get_json(u)
-        except Exception as e:  # noqa: BLE001
-            print(f"[WARN] reddit {sub}: {e}", file=sys.stderr)
+        j = None
+        for _ua in REDDIT_UA_VARIANTS:
+            try:
+                req = urllib.request.Request(u, headers={"User-Agent": _ua, "Accept": "application/json"})
+                with urllib.request.urlopen(req, timeout=25) as r:
+                    j = json.loads(r.read().decode("utf-8"))
+                break
+            except Exception as e:  # noqa: BLE001
+                print(f"[WARN] reddit {sub} ({_ua[:35]}): {e}", file=sys.stderr)
+        if not j:
             continue
         for c in j.get("data", {}).get("children", []):
             d = c.get("data", {})
