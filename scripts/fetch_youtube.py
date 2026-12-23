@@ -553,19 +553,24 @@ def fetch_courses(day_spec: str, seen: dict) -> dict:
     if len(items) > 600:
         items = items[:600]
     kept = {}
+    n_bad = n_good = n_meta = 0
     for vid, v in items:
         meta = get_oembed(vid)
         if meta.get("title"):
             v["title"] = meta["title"].replace("\\", "").strip()
+            n_meta += 1
         if meta.get("channel"):
             v["channel"] = meta["channel"]
         low = (v.get("title", "") + " " + v.get("channel", "")).lower()
         if any(b in low for b in BAD_HINTS):
+            n_bad += 1
             continue
         if not any(g in low for g in GOOD_HINTS):
             continue
+        n_good += 1
         kept[vid] = v
-        time.sleep(0.1)
+        time.sleep(0.05)
+    print(f"[INFO] after oembed: {n_meta}/{len(items)} got meta, bad={n_bad}, good={n_good}, kept={len(kept)}", file=sys.stderr)
     return kept
 
 
@@ -584,6 +589,7 @@ def main():
         except Exception:
             vid_day = ""
         if not vid_day or not in_window(vid_day, day_spec):
+            print(f"[DBG] out of window: {v['video_id']} day={vid_day} spec={day_spec} title={v['title'][:40]}", file=sys.stderr)
             continue
         title = v["title"].replace("\\", "").strip()
         videos.append({
