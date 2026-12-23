@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-22",
+  "videos": [
+    {
+      "title": "Trending Now",
+      "channel": "Trending Now",
+      "url": "https://www.youtube.com/watch?v=6L1LeS1W3PA",
+      "published": "",
+      "views": "269 views",
+      "view_count": 269,
+      "date": "2026-12-22",
+      "video_id": "6L1LeS1W3PA"
+    },
+    {
+      "title": "Trending Now",
+      "channel": "Trending Now",
+      "url": "https://www.youtube.com/watch?v=HxS_PBy05Qk",
+      "published": "",
+      "views": "77 views",
+      "view_count": 77,
+      "date": "2026-12-22",
+      "video_id": "HxS_PBy05Qk"
+    }
+  ]
+}
