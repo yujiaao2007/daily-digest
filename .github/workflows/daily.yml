@@ -37,6 +37,15 @@ jobs:
           else
             python scripts/fetch_youtube.py
           fi
+      - name: Fetch trending videos
+        if: ${{ github.event.inputs.fix_youtube_input == '' }}
+        run: |
+          TODAY_UTC=$(date -u +%F)
+          if [ -n "${{ github.event.inputs.day_range }}" ]; then
+            python scripts/fetch_trending.py "${{ github.event.inputs.day_range }}"
+          else
+            python scripts/fetch_trending.py "$TODAY_UTC"
+          fi
       - name: Fix one mismatched entry
         if: ${{ github.event.inputs.fix_youtube_input != '' }}
         run: |
