@@ -28,12 +28,6 @@ SEARCH_QUERIES = [
 ]
 
 # 热门搜索词（每日热门前沿）
-TRENDING_QUERIES = [
-    "trending", "trending video", "trending now", "viral video", "viral", "popular video",
-    "most viewed today", "breaking news video", "this week trending", "youtube trending today",
-    "music video", "funny video", "viral short", "movie trailer today",
-]
-
 CHANNELS = {
     "MIT OpenCourseWare": "UCEBb1b_L6zDS3xTUrIALZOw",
 }
@@ -209,60 +203,6 @@ def fetch_courses(day_spec: str, seen: dict) -> dict:
     return kept
 
 
-def fetch_trending(day_spec: str) -> list[dict]:
-    """抓每日热门视频：用 trending 搜索词 + 按播放量排序筛选近期发布。"""
-    candidates = {}
-    for q in TRENDING_QUERIES:
-        try:
-            # sp=CAMSAhAB => sort by view count? use default for trending; also fetch "today"
-            url = "https://www.youtube.com/results?search_query=" + urllib.parse.quote(q) + "&sp=CAI%253D"
-            for e in parse_video_entries(get(url)):
-                if e["video_id"] not in candidates:
-                    candidates[e["video_id"]] = e
-        except Exception as e:
-            print(f"[WARN] trending search {q}: {e}", file=sys.stderr)
-    out = []
-    today_utc = dt.datetime.now(dt.timezone.utc).date()
-    for vid, v in list(candidates.items()):
-        ago = (v.get("ago") or "").lower()
-        # 没有近期发布信号的（几天前/几周前）直接跳过，避免大量视频页请求
-        if not any(k in ago for k in ("hour", "minute", "day", "streamed")):
-            continue
-        meta = get_oembed(vid)
-        title = (meta.get("title") or v.get("title") or "").replace("\\", "").strip()
-        channel = meta.get("channel") or v.get("channel") or ""
-        pub = get_video_published(vid)
-        vd = ""
-        try:
-            vd = dt.datetime.fromisoformat(pub.replace("Z", "+00:00")).astimezone(dt.timezone.utc).date().isoformat() if pub else ""
-        except Exception:
-            vd = ""
-        if not vd:
-            vd = today_utc.isoformat() if ("hour" in ago or "minute" in ago) else (today_utc - dt.timedelta(days=1)).isoformat()
-        # 只要最近 2 天窗口内的热门，避免旧视频
-        if not in_window(vd, day_spec):
-            continue
-        if "#shorts" in title.lower() or "shorts" in title.lower():
-            continue
-        out.append({
-            "title": title,
-            "channel": channel,
-            "url": f"https://www.youtube.com/watch?v={vid}",
-            "published": pub,
-            "views": v.get("views") or "",
-            "view_count": norm_view_count(v.get("views") or ""),
-            "date": vd,
-            "video_id": vid,
-        })
-        time.sleep(0.1)
-    # 去重 + 按播放量排序
-    uniq = {}
-    for x in out:
-        uniq[x["url"]] = x
-    rows = sorted(uniq.values(), key=lambda x: x.get("view_count", 0), reverse=True)
-    return rows[:40]
-
-
 def main():
     day_spec = sys.argv[1] if len(sys.argv) > 1 else dt.datetime.now(dt.timezone.utc).date().isoformat()
 
@@ -296,19 +236,6 @@ def main():
         print(f"[OK] courses {d}: {len(items)} videos -> {out}")
     if not by_day:
         print("[OK] no course videos", file=sys.stderr)
-
-    # ---- 每日热门 ----
-    trending = fetch_trending(day_spec)
-    by_day_t = {}
-    for x in trending:
-        by_day_t.setdefault(x["date"], []).append(x)
-    for d, items in by_day_t.items():
-        out = ROOT / f"{d}-trending.json"
-        out.write_text(json.dumps({"date": d, "videos": items}, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"[OK] trending {d}: {len(items)} videos -> {out}")
-    if not by_day_t:
-        print("[OK] no trending videos", file=sys.stderr)
-
 
 if __name__ == "__main__":
     main()
