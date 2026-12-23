@@ -548,8 +548,12 @@ def fetch_courses(day_spec: str, seen: dict) -> dict:
                            "published": pub.group(1) if pub else "", "views": ""}
         except Exception as e:
             print(f"[WARN] channel {name}: {e}", file=sys.stderr)
+    # 候选太多时截断（按出现顺序保留最新的搜索结果），避免 oEmbed 调用爆量
+    items = list(seen.items())
+    if len(items) > 600:
+        items = items[:600]
     kept = {}
-    for vid, v in list(seen.items()):
+    for vid, v in items:
         meta = get_oembed(vid)
         if meta.get("title"):
             v["title"] = meta["title"].replace("\\", "").strip()
