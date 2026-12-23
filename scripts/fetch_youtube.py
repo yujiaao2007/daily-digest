@@ -383,7 +383,12 @@ GOOD_HINTS = ("lecture", "lectures", "course", "seminar", "university", "college
               "公开课", "课程", "讲座", "大学")
 BAD_HINTS = ("#shorts", "short", "vlog", "reaction", "gameplay", "prank", "training session",
              "tutorial for beginners", "song", "music", "trailer", "movie", "review", "unboxing",
-             "reacts", "funny", "meme", "compilation", "tiktok")
+             "reacts", "funny", "meme", "compilation", "tiktok", "#goviral", "#viral", "#fyp",
+             "admission", "admissions", "campus", "college admission", "what do you think",
+             "subscribe", "giveaway", "promo", "apply now", "enroll", "enrollment", "coaching",
+             "tuition", "fee structure", "entrance exam", "cutoff")
+BAD_CHANNELS = ("campus", "admission", "coaching", "vlogs", "clips", "shorts", "official music",
+                "news", "gossip", "entertainment")
 
 
 def get(url: str, timeout: int = 25) -> str:
@@ -406,6 +411,8 @@ def clean(s: str) -> str:
 def is_course(title: str, channel: str = "") -> bool:
     low = (title + " " + channel).lower()
     if any(b in low for b in BAD_HINTS):
+        return False
+    if any(b in channel.lower() for b in BAD_CHANNELS):
         return False
     return any(h in low for h in GOOD_HINTS)
 
@@ -552,6 +559,9 @@ def fetch_courses(day_spec: str, seen: dict) -> dict:
             v["channel"] = meta["channel"]
         low = (v.get("title", "") + " " + v.get("channel", "")).lower()
         if any(b in low for b in BAD_HINTS):
+            n_bad += 1
+            continue
+        if any(b in (v.get("channel", "") or "").lower() for b in BAD_CHANNELS):
             n_bad += 1
             continue
         if not any(g in low for g in GOOD_HINTS):
