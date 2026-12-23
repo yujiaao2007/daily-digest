@@ -29,7 +29,9 @@ SEARCH_QUERIES = [
 
 # 热门搜索词（每日热门前沿）
 TRENDING_QUERIES = [
-    "trending", "viral video", "popular", "viral", "trending video", "most viewed today",
+    "trending", "trending video", "trending now", "viral video", "viral", "popular video",
+    "most viewed today", "breaking news video", "this week trending", "youtube trending today",
+    "music video", "funny video", "viral short", "movie trailer today",
 ]
 
 CHANNELS = {
