@@ -138,6 +138,13 @@ def main():
         channel = (meta.get("channel") or v.get("channel") or "").strip()
         if not title:
             continue
+        low = (title + " " + channel).lower()
+        # 过滤明显的短视频、合集歌单、reaction 类水视频
+        BAD_TREND = ("#shorts", "#fyp", "#viral", "top hits", "top songs", "trending songs",
+                     "most viewed tiktoks", "most viewed youtube shorts", "best songs", "playlist",
+                     "reaction", "reacts", "tiktok compilation", "funny compilation")
+        if any(b in low for b in BAD_TREND):
+            continue
         pub = get_published(vid)
         vd = ""
         try:
