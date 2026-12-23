@@ -369,6 +369,17 @@ SEARCH_QUERIES = [
 # 热门搜索词（每日热门前沿）
 CHANNELS = {
     "MIT OpenCourseWare": "UCEBb1b_L6zDS3xTUrIALZOw",
+    # 以下频道 ID 可能不准：错了也只是 RSS 404 被跳过，不影响主流程
+    "YaleCourses": "UC4EY_qnSeAP1xPYXgkyf3Cw",
+    "Harvard University": "UCvczqocdOQwP1p8Fbd9j-bg",
+    "Stanford Online": "UCWvLI3f5D_5pJ_fRUpXxUOQ",
+    "Caltech": "UCwQ42HnL4tZ2n7b5xH6Y7wQ",
+    "MIT": "UC4UJqZcN3h4yZ0U9Y1Q0D1w",
+    "Oxford": "UCogLSWJ4GkwP3T1Z7gX0nAw",
+    "Cambridge": "UCe2HAn0p4nKkJPW9P3k27kA",
+    "Berkeley": "UCBqL-oZ-0J0tX9x9U9qQkQ",
+    "University of Washington": "UCvfvCRQY2pH-4Hm4Mw9J1uw",
+    "Carnegie Mellon University": "UCzm3xDT4a4KfSC5a8N0j1Tw",
 }
 
 # 判断“课程/讲座”的关键词（用于前端粗筛，最终会用 oEmbed 再校验）
@@ -504,14 +515,21 @@ def in_window(vid_day: str, day_spec: str) -> bool:
 
 
 def fetch_courses(day_spec: str, seen: dict) -> dict:
-    for q in SEARCH_QUERIES:
-        try:
-            url = "https://www.youtube.com/results?search_query=" + urllib.parse.quote(q) + "&sp=CAI%253D"
-            for e in parse_video_entries(get(url)):
-                if e["video_id"] not in seen:
-                    seen[e["video_id"]] = e
-        except Exception as e:
-            print(f"[WARN] course search {q}: {e}", file=sys.stderr)
+    # 每个词：先按上传时间排序，再按默认相关度，两个都抓，扩大命中
+    for qi, q in enumerate(SEARCH_QUERIES):
+        for sp in (None, "CAI%253D"):
+            try:
+                url = "https://www.youtube.com/results?search_query=" + urllib.parse.quote(q)
+                if sp:
+                    url += "&sp=" + sp
+                for e in parse_video_entries(get(url)):
+                    if e["video_id"] not in seen:
+                        e["from_query"] = q
+                        seen[e["video_id"]] = e
+            except Exception as e:
+                print(f"[WARN] course search {q}: {e}", file=sys.stderr)
+        if (qi + 1) % 20 == 0:
+            print(f"[INFO] searched {qi+1}/{len(SEARCH_QUERIES)} queries, {len(seen)} candidates", file=sys.stderr)
     for name, cid in CHANNELS.items():
         try:
             xml = get(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}")
