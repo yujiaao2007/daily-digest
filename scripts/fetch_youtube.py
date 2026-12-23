@@ -222,7 +222,12 @@ def fetch_trending(day_spec: str) -> list[dict]:
         except Exception as e:
             print(f"[WARN] trending search {q}: {e}", file=sys.stderr)
     out = []
+    today_utc = dt.datetime.now(dt.timezone.utc).date()
     for vid, v in list(candidates.items()):
+        ago = (v.get("ago") or "").lower()
+        # 没有近期发布信号的（几天前/几周前）直接跳过，避免大量视频页请求
+        if not any(k in ago for k in ("hour", "minute", "day", "streamed")):
+            continue
         meta = get_oembed(vid)
         title = (meta.get("title") or v.get("title") or "").replace("\\", "").strip()
         channel = meta.get("channel") or v.get("channel") or ""
@@ -233,7 +238,7 @@ def fetch_trending(day_spec: str) -> list[dict]:
         except Exception:
             vd = ""
         if not vd:
-            continue
+            vd = today_utc.isoformat() if ("hour" in ago or "minute" in ago) else (today_utc - dt.timedelta(days=1)).isoformat()
         # 只要最近 2 天窗口内的热门，避免旧视频
         if not in_window(vd, day_spec):
             continue
