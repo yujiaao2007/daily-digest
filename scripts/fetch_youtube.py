@@ -369,17 +369,6 @@ SEARCH_QUERIES = [
 # 热门搜索词（每日热门前沿）
 CHANNELS = {
     "MIT OpenCourseWare": "UCEBb1b_L6zDS3xTUrIALZOw",
-    # 以下频道 ID 可能不准：错了也只是 RSS 404 被跳过，不影响主流程
-    "YaleCourses": "UC4EY_qnSeAP1xPYXgkyf3Cw",
-    "Harvard University": "UCvczqocdOQwP1p8Fbd9j-bg",
-    "Stanford Online": "UCWvLI3f5D_5pJ_fRUpXxUOQ",
-    "Caltech": "UCwQ42HnL4tZ2n7b5xH6Y7wQ",
-    "MIT": "UC4UJqZcN3h4yZ0U9Y1Q0D1w",
-    "Oxford": "UCogLSWJ4GkwP3T1Z7gX0nAw",
-    "Cambridge": "UCe2HAn0p4nKkJPW9P3k27kA",
-    "Berkeley": "UCBqL-oZ-0J0tX9x9U9qQkQ",
-    "University of Washington": "UCvfvCRQY2pH-4Hm4Mw9J1uw",
-    "Carnegie Mellon University": "UCzm3xDT4a4KfSC5a8N0j1Tw",
 }
 
 # 判断“课程/讲座”的关键词（用于前端粗筛，最终会用 oEmbed 再校验）
