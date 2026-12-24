@@ -107,7 +107,14 @@ def get_published(video_id: str) -> str:
 
 
 def main():
-    day_spec = sys.argv[1] if len(sys.argv) > 1 else dt.datetime.now(dt.timezone.utc).date().isoformat()
+    single = False
+    if len(sys.argv) > 1 and sys.argv[1] == "--single":
+        single = True
+        day_spec = sys.argv[2]
+    elif len(sys.argv) > 1:
+        day_spec = sys.argv[1]
+    else:
+        day_spec = dt.datetime.now(dt.timezone.utc).date().isoformat()
     cands = {}
     for u in TRENDING_PAGES:
         try:
@@ -156,7 +163,12 @@ def main():
         # 只保留最近 2 天窗口：day_spec 支持 YYYY-MM-DD 或 A..B
         rng = day_spec.split("..") if ".." in day_spec else None
         try:
-            lo, hi = (dt.date.fromisoformat(rng[0]), dt.date.fromisoformat(rng[1])) if rng else (dt.date.fromisoformat(day_spec) - dt.timedelta(days=1), dt.date.fromisoformat(day_spec))
+            if single:
+                lo = hi = dt.date.fromisoformat(day_spec)
+            elif rng:
+                lo, hi = dt.date.fromisoformat(rng[0]), dt.date.fromisoformat(rng[1])
+            else:
+                lo, hi = dt.date.fromisoformat(day_spec) - dt.timedelta(days=1), dt.date.fromisoformat(day_spec)
             if not (lo <= dt.date.fromisoformat(vd) <= hi):
                 continue
         except Exception:
