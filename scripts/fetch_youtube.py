@@ -574,7 +574,14 @@ def fetch_courses(day_spec: str, seen: dict) -> dict:
 
 
 def main():
-    day_spec = sys.argv[1] if len(sys.argv) > 1 else dt.datetime.now(dt.timezone.utc).date().isoformat()
+    single = False
+    if len(sys.argv) > 1 and sys.argv[1] == "--single":
+        single = True
+        day_spec = sys.argv[2]
+    elif len(sys.argv) > 1:
+        day_spec = sys.argv[1]
+    else:
+        day_spec = dt.datetime.now(dt.timezone.utc).date().isoformat()
 
     # ---- 课程 ----
     seen = {}
@@ -587,7 +594,12 @@ def main():
             vid_day = dt.datetime.fromisoformat(pub.replace("Z", "+00:00")).astimezone(dt.timezone.utc).date().isoformat()
         except Exception:
             vid_day = ""
-        if not vid_day or not in_window(vid_day, day_spec):
+        if not vid_day:
+            continue
+        if single:
+            if vid_day != day_spec:
+                continue
+        elif not in_window(vid_day, day_spec):
             print(f"[DBG] out of window: {v['video_id']} day={vid_day} spec={day_spec} title={v['title'][:40]}", file=sys.stderr)
             continue
         title = v["title"].replace("\\", "").strip()
