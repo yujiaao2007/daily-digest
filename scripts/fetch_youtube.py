@@ -613,6 +613,9 @@ def main():
     by_day = {}
     for x in videos:
         by_day.setdefault(x["date"], []).append(x)
+    # 如果单日模式下该天没有任何课程，写入空文件，保证页面按日期显示“空”而不是保留旧数据
+    if single and not by_day:
+        by_day[day_spec] = []
     for d, items in by_day.items():
         out = ROOT / f"{d}.json"
         out.write_text(json.dumps({"date": d, "videos": items}, ensure_ascii=False, indent=2), encoding="utf-8")
