@@ -18,6 +18,10 @@ on:
         description: "Optional: video_id,date (e.g. TEmTEukFA_Q,2026-12-01) to fix one mismatched entry"
         required: false
         default: ""
+      backfill_days:
+        description: "Optional: comma-separated days to backfill strictly, e.g. 2026-12-01,2026-12-02"
+        required: false
+        default: ""
 
 jobs:
   fetch:
@@ -34,8 +38,14 @@ jobs:
         if: ${{ github.event.inputs.fix_youtube_input == '' }}
         run: |
           YESTERDAY_UTC=$(date -u -d "yesterday" +%F)
-          if [ -n "${{ github.event.inputs.single_day }}" ]; then
-            python scripts/fetch_youtube.py "${{ github.event.inputs.single_day }}"
+          if [ -n "${{ github.event.inputs.backfill_days }}" ]; then
+            IFS=',' read -ra DAYS <<< "${{ github.event.inputs.backfill_days }}"
+            for D in "${DAYS[@]}"; do
+              echo "======== backfill $D ========"
+              python scripts/fetch_youtube.py --single "$D"
+            done
+          elif [ -n "${{ github.event.inputs.single_day }}" ]; then
+            python scripts/fetch_youtube.py --single "${{ github.event.inputs.single_day }}"
           elif [ -n "${{ github.event.inputs.day_range }}" ]; then
             python scripts/fetch_youtube.py "${{ github.event.inputs.day_range }}"
           elif [ "${{ github.event_name }}" = "schedule" ]; then
@@ -45,7 +55,7 @@ jobs:
             python scripts/fetch_youtube.py
           fi
       - name: Fetch trending videos
-        if: ${{ github.event.inputs.fix_youtube_input == '' }}
+        if: ${{ github.event.inputs.fix_youtube_input == '' && github.event.inputs.backfill_days == '' }}
         run: |
           YESTERDAY_UTC=$(date -u -d "yesterday" +%F)
           if [ -n "${{ github.event.inputs.single_day }}" ]; then
