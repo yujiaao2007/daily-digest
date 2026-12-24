@@ -59,7 +59,7 @@ jobs:
         run: |
           YESTERDAY_UTC=$(date -u -d "yesterday" +%F)
           if [ -n "${{ github.event.inputs.single_day }}" ]; then
-            python scripts/fetch_trending.py "${{ github.event.inputs.single_day }}"
+            python scripts/fetch_trending.py --single "${{ github.event.inputs.single_day }}"
           elif [ -n "${{ github.event.inputs.day_range }}" ]; then
             python scripts/fetch_trending.py "${{ github.event.inputs.day_range }}"
           elif [ "${{ github.event_name }}" = "schedule" ]; then
