@@ -1640,19 +1640,17 @@ def fetch_courses(day_spec: str, seen: dict) -> dict:
             queries = SEARCH_QUERIES
     # 每个词：先按上传时间排序，再按默认相关度，两个都抓，扩大命中
     for qi, q in enumerate(queries):
-        for sp in (None, "CAI%253D"):
-            try:
-                url = "https://www.youtube.com/results?search_query=" + urllib.parse.quote(q)
-                if sp:
-                    url += "&sp=" + sp
-                for e in parse_video_entries(get(url)):
-                    if e["video_id"] not in seen:
-                        e["from_query"] = q
-                        seen[e["video_id"]] = e
-            except Exception as e:
-                print(f"[WARN] course search {q}: {e}", file=sys.stderr)
-        if (qi + 1) % 20 == 0:
-            print(f"[INFO] searched {qi+1}/{len(SEARCH_QUERIES)} queries, {len(seen)} candidates", file=sys.stderr)
+        # 只按上传时间排序，节省时间（词量大，1468 个词）
+        try:
+            url = "https://www.youtube.com/results?search_query=" + urllib.parse.quote(q) + "&sp=CAI%253D"
+            for e in parse_video_entries(get(url)):
+                if e["video_id"] not in seen:
+                    e["from_query"] = q
+                    seen[e["video_id"]] = e
+        except Exception as e:
+            print(f"[WARN] course search {q}: {e}", file=sys.stderr)
+        if (qi + 1) % 50 == 0:
+            print(f"[INFO] searched {qi+1}/{len(queries)} queries, {len(seen)} candidates", file=sys.stderr)
     for name, cid in CHANNELS.items():
         try:
             xml = get(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}")
