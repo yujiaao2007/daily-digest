@@ -1629,8 +1629,17 @@ def in_window(vid_day: str, day_spec: str) -> bool:
 
 
 def fetch_courses(day_spec: str, seen: dict) -> dict:
+    import os
+    shard = os.environ.get("SEARCH_SHARD", "").strip()
+    queries = SEARCH_QUERIES
+    if shard and "/" in shard:
+        try:
+            i, n = shard.split("/")
+            queries = SEARCH_QUERIES[int(i)::int(n)]
+        except Exception:
+            queries = SEARCH_QUERIES
     # 每个词：先按上传时间排序，再按默认相关度，两个都抓，扩大命中
-    for qi, q in enumerate(SEARCH_QUERIES):
+    for qi, q in enumerate(queries):
         for sp in (None, "CAI%253D"):
             try:
                 url = "https://www.youtube.com/results?search_query=" + urllib.parse.quote(q)
