@@ -1568,13 +1568,32 @@ def parse_video_entries(html_text: str) -> list[dict]:
 
 
 def get_video_published(video_id: str) -> str:
+    # 1) watch 页面里的 publishDate / uploadDate
     try:
         html_text = get(f"https://www.youtube.com/watch?v={video_id}")
         m = re.search(r'"publishDate":"([^"]+)"', html_text) or re.search(r'"uploadDate":"([^"]+)"', html_text)
         if m:
             return m.group(1)
+        m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', html_text)
+        if m:
+            return m.group(1)
     except Exception:
         pass
+    # 2) innertube player API（更稳）
+    try:
+        payload = {"context": {"client": {"clientName": "ANDROID", "clientVersion": "19.09.37", "androidSdkVersion": 30, "hl": "en", "gl": "US"}}, "videoId": video_id}
+        req = urllib.request.Request("https://www.youtube.com/youtubei/v1/player?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8",
+                                     data=json.dumps(payload).encode(), method="POST",
+                                     headers={"User-Agent": UA, "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            j = json.loads(r.read().decode("utf-8", "ignore"))
+        pd = (j.get("microformat", {}).get("playerMicroformatRenderer", {}) or {}).get("publishDate") or \
+             (j.get("microformat", {}).get("playerMicroformatRenderer", {}) or {}).get("uploadDate") or ""
+        if pd:
+            return pd
+    except Exception:
+        pass
+    # 3) 兜底：搜索结果里的相对时间（仅在调用方提供 ago 时用）
     return ""
 
 
@@ -1729,6 +1748,14 @@ def main():
     videos = []
     for v in kept.values():
         pub = v.get("published") or get_video_published(v["video_id"])
+        if not pub:
+            ago = (v.get("ago") or "").lower()
+            today = dt.datetime.now(dt.timezone.utc).date()
+            if "hour" in ago or "minute" in ago or "second" in ago:
+                pub = today.isoformat() + "T00:00:00+00:00"
+            elif "day" in ago:
+                pub = (today - dt.timedelta(days=1)).isoformat() + "T00:00:00+00:00"
+            print(f"[DBG] ago-fallback pub for {v['video_id']}: ago={v.get('ago')!r} -> {pub!r}", file=sys.stderr)
         vid_day = ""
         try:
             vid_day = dt.datetime.fromisoformat(pub.replace("Z", "+00:00")).astimezone(dt.timezone.utc).date().isoformat()
