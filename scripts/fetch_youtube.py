@@ -1711,6 +1711,7 @@ def main():
     # ---- 课程 ----
     seen = {}
     kept = fetch_courses(day_spec, seen)
+    print(f"[DBG] kept={len(kept)} sample={[(v['video_id'], v.get('title','')[:40]) for v in list(kept.values())[:5]]}", file=sys.stderr)
     videos = []
     for v in kept.values():
         pub = v.get("published") or get_video_published(v["video_id"])
@@ -1720,6 +1721,7 @@ def main():
         except Exception:
             vid_day = ""
         if not vid_day:
+            print(f"[DBG] no vid_day: {v['video_id']} pub={pub!r} title={v['title'][:40]}", file=sys.stderr)
             continue
         if single:
             if vid_day != day_spec:
@@ -1728,6 +1730,7 @@ def main():
             print(f"[DBG] out of window: {v['video_id']} day={vid_day} spec={day_spec} title={v['title'][:40]}", file=sys.stderr)
             continue
         title = v["title"].replace("\\", "").strip()
+        print(f"[DBG] in-window kept: {v['video_id']} {vid_day} {title[:40]}", file=sys.stderr)
         videos.append({
             "course": v["channel"] or "YouTube",
             "title": title,
