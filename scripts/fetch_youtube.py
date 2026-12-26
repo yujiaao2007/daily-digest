@@ -1671,6 +1671,20 @@ def fetch_courses(day_spec: str, seen: dict) -> dict:
             print(f"[WARN] channel {name}: {e}", file=sys.stderr)
     # 候选太多时截断（按出现顺序保留最新的搜索结果），避免 oEmbed 调用爆量
     items = list(seen.items())
+    # 先按相对发布时间筛：只保留“刚发布/1天内”的（ago 含 hour/minute 或 day 且数字较小）
+    def _recent_ago(ago: str) -> bool:
+        a = (ago or "").lower()
+        if not a:
+            return True  # 未知的相对时间保留，后面用真实发布时间判断
+        if "hour" in a or "minute" in a or "streamed" in a or "second" in a:
+            return True
+        if "day" in a:
+            import re as _re
+            m = _re.search(r"(\d+)\s*day", a)
+            return (not m) or int(m.group(1)) <= 1
+        return False
+    items = [(vid, v) for vid, v in items if _recent_ago(v.get("ago", ""))]
+    print(f"[DBG] recent-ago candidates: {len(items)}", file=sys.stderr)
     if len(items) > 600:
         items = items[:600]
     kept = {}
